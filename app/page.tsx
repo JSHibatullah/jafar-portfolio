@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { ScrollReveal } from "./ScrollReveal";
 
+const publicBasePath =
+  process.env.GITHUB_ACTIONS === "true" ? "/jafar-portfolio" : "";
+
 const featuredAwards = [
   {
     year: "2026",
@@ -144,7 +147,7 @@ export default function Home() {
         <div className="portrait-wrap" data-reveal>
           <div className="portrait-frame">
             <Image
-              src="/jafar-profile.png"
+              src={`${publicBasePath}/jafar-profile.png`}
               alt="Potret Ja'far Shodiq Hibatullah"
               width={291}
               height={404}
