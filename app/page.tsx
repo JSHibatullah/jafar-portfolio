@@ -108,7 +108,7 @@ export default function Home() {
           <a href="#work">Karya</a>
           <a href="#contact">Kontak</a>
         </nav>
-        <a className="header-cta" href="/CV-Jafar-Shodiq-Hibatullah.docx">
+        <a className="header-cta" href="./CV-Jafar-Shodiq-Hibatullah.docx">
           Unduh CV <span aria-hidden="true">↘</span>
         </a>
       </header>

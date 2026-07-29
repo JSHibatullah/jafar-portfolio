@@ -14,13 +14,16 @@ const sans = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+const publicBasePath =
+  process.env.GITHUB_ACTIONS === "true" ? "/jafar-portfolio" : "";
+
 export const metadata: Metadata = {
   title: "Ja'far Shodiq Hibatullah — Portfolio",
   description:
     "Portfolio Ja'far Shodiq Hibatullah, mahasiswa Teknologi Informasi UGM, peneliti muda, dan pengembang produk teknologi.",
   icons: {
-    icon: "/jafar-profile.png",
-    shortcut: "/jafar-profile.png",
+    icon: `${publicBasePath}/jafar-profile.png`,
+    shortcut: `${publicBasePath}/jafar-profile.png`,
   },
 };
 
