@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ScrollReveal } from "./ScrollReveal";
 
 const featuredAwards = [
   {
@@ -95,6 +96,7 @@ const certifications = [
 export default function Home() {
   return (
     <main>
+      <ScrollReveal />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Kembali ke bagian atas">
           <span className="brand-mark">JSH</span>
@@ -112,7 +114,7 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-copy">
+        <div className="hero-copy" data-reveal>
           <p className="eyebrow">
             <span className="status-dot" />
             Mahasiswa Teknologi Informasi · UGM
@@ -139,7 +141,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="portrait-wrap">
+        <div className="portrait-wrap" data-reveal>
           <div className="portrait-frame">
             <Image
               src="/jafar-profile.png"
@@ -164,30 +166,30 @@ export default function Home() {
       </section>
 
       <section className="proof-strip" aria-label="Sorotan pencapaian">
-        <div>
+        <div data-reveal>
           <strong>20+</strong>
           <span>Penghargaan & capaian</span>
         </div>
-        <div>
+        <div data-reveal>
           <strong>4</strong>
           <span>Karya ber-HKI</span>
         </div>
-        <div>
+        <div data-reveal>
           <strong>3</strong>
           <span>Aplikasi di Play Store</span>
         </div>
-        <div>
+        <div data-reveal>
           <strong>2026</strong>
           <span>SMART Scholarship Awardee</span>
         </div>
       </section>
 
       <section className="section about" id="about">
-        <div className="section-kicker">
+        <div className="section-kicker" data-reveal>
           <span>02</span>
           <p>Tentang saya</p>
         </div>
-        <div className="about-grid">
+        <div className="about-grid" data-reveal>
           <h2>
             Rasa ingin tahu adalah
             <br />
@@ -210,7 +212,7 @@ export default function Home() {
       </section>
 
       <section className="section experience" id="experience">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <div className="section-kicker">
             <span>03</span>
             <p>Perjalanan</p>
@@ -219,7 +221,7 @@ export default function Home() {
         </div>
 
         <div className="timeline">
-          <article className="timeline-item">
+          <article className="timeline-item" data-reveal>
             <div className="timeline-date">2025 — Sekarang</div>
             <div>
               <p className="timeline-org">Universitas Gadjah Mada</p>
@@ -238,7 +240,7 @@ export default function Home() {
               </ul>
             </div>
           </article>
-          <article className="timeline-item">
+          <article className="timeline-item" data-reveal>
             <div className="timeline-date">2022 — 2025</div>
             <div>
               <p className="timeline-org">MA Riyadlotut Thalabah</p>
@@ -262,7 +264,7 @@ export default function Home() {
       </section>
 
       <section className="section awards">
-        <div className="section-heading awards-heading">
+        <div className="section-heading awards-heading" data-reveal>
           <div className="section-kicker">
             <span>04</span>
             <p>Penghargaan pilihan</p>
@@ -271,7 +273,7 @@ export default function Home() {
         </div>
         <div className="awards-list">
           {featuredAwards.map((award, index) => (
-            <article className="award-row" key={award.title}>
+            <article className="award-row" key={award.title} data-reveal>
               <span className="award-number">
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -284,7 +286,7 @@ export default function Home() {
       </section>
 
       <section className="section work" id="work">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <div className="section-kicker">
             <span>05</span>
             <p>Karya pilihan</p>
@@ -293,7 +295,7 @@ export default function Home() {
         </div>
         <div className="work-grid">
           {selectedWorks.map((work, index) => (
-            <article className="work-card" key={work.title}>
+            <article className="work-card" key={work.title} data-reveal>
               <div className="work-topline">
                 <span>{work.type}</span>
                 <span aria-hidden="true">
@@ -311,7 +313,7 @@ export default function Home() {
       </section>
 
       <section className="section capabilities">
-        <div className="capabilities-main">
+        <div className="capabilities-main" data-reveal>
           <div className="section-kicker">
             <span>06</span>
             <p>Kapabilitas</p>
@@ -323,7 +325,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="certifications">
+        <div className="certifications" data-reveal>
           <p className="mini-label">Sertifikasi Dicoding</p>
           <ol>
             {certifications.map((certificate) => (
@@ -334,7 +336,7 @@ export default function Home() {
       </section>
 
       <section className="contact" id="contact">
-        <div className="contact-copy">
+        <div className="contact-copy" data-reveal>
           <p className="eyebrow light">
             <span className="status-dot" />
             Terbuka untuk kolaborasi
@@ -349,7 +351,7 @@ export default function Home() {
             berdampak sosial.
           </p>
         </div>
-        <div className="contact-links">
+        <div className="contact-links" data-reveal>
           <a href="mailto:jafarshodiqhibatullah2@gmail.com">
             <span>Email</span>
             <strong>jafarshodiqhibatullah2@gmail.com</strong>
@@ -372,7 +374,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer>
+      <footer data-reveal>
         <p>© 2026 Ja&apos;far Shodiq Hibatullah</p>
         <p>Pati · Yogyakarta · Indonesia</p>
         <a href="#top">Kembali ke atas ↑</a>
