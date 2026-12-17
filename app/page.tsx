@@ -189,8 +189,7 @@ export default function Home() {
                 <li>Wakil Ketua Divisi Penelitian UKM Gama Cendekia 2026.</li>
                 <li>Panitia kegiatan akademik kampus.</li>
                 <li>
-                  Mendampingi peserta MYRES hingga meraih Juara 1 nasional pada
-                  2026.
+                  Pendamping Riset MAN 1 Yogyakarta
                 </li>
                 <li>
                   Pemuda Pelopor Jawa Tengah bidang inovasi teknologi 2025–2026.
