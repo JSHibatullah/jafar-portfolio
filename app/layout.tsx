@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Manrope, DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
+const display = Manrope({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
 const sans = DM_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const publicBasePath =
@@ -20,7 +20,7 @@ const publicBasePath =
 export const metadata: Metadata = {
   title: "Ja'far Shodiq Hibatullah — Portfolio",
   description:
-    "Portfolio Ja'far Shodiq Hibatullah, mahasiswa Teknologi Informasi UGM, peneliti muda, dan pengembang produk teknologi.",
+    "Portofolio Ja'far Shodiq Hibatullah, mahasiswa Teknologi Informasi UGM. Riset, pengembangan produk digital, serta 40 penghargaan dan capaian pada 2022–2026.",
   icons: {
     icon: `${publicBasePath}/jafar-profile.png`,
     shortcut: `${publicBasePath}/jafar-profile.png`,

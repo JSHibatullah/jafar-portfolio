@@ -1,41 +1,11 @@
 import Image from "next/image";
 import { ScrollReveal } from "./ScrollReveal";
+import { achievements, achievementYears } from "./achievements";
+import { SiteHeader } from "./SiteHeader";
+import { intellectualProperty } from "./intellectual-property";
 
 const publicBasePath =
   process.env.GITHUB_ACTIONS === "true" ? "/jafar-portfolio" : "";
-
-const featuredAwards = [
-  {
-    year: "2026",
-    title: "Pendanaan PKM-KC",
-    detail: "Program Kreativitas Mahasiswa bidang Karsa Cipta.",
-  },
-  {
-    year: "2026",
-    title: "Top 480 Hackathon Bank Indonesia",
-    detail: "Terpilih dari lebih dari 2.000 peserta.",
-  },
-  {
-    year: "2025",
-    title: "Juara 1 Sidefest PIMNAS 38",
-    detail: "Karya Tulis Ilmiah — Universitas Hasanuddin.",
-  },
-  {
-    year: "2025",
-    title: "Juara 1 Esai Nasional",
-    detail: "Cendekia Teknika, Fakultas Teknik UGM.",
-  },
-  {
-    year: "2025",
-    title: "Juara 3 Pemuda Pelopor Jawa Tengah",
-    detail: "Bidang inovasi teknologi — Disporapar Jawa Tengah.",
-  },
-  {
-    year: "2023–24",
-    title: "Dua podium nasional MYRES",
-    detail: "Juara 2 ISH 2023 dan Juara 3 Ilmu Keagamaan Islam 2024.",
-  },
-];
 
 const selectedWorks = [
   {
@@ -100,21 +70,10 @@ export default function Home() {
   return (
     <main>
       <ScrollReveal />
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="Kembali ke bagian atas">
-          <span className="brand-mark">JSH</span>
-          <span className="brand-text">Portfolio</span>
-        </a>
-        <nav aria-label="Navigasi utama">
-          <a href="#about">Tentang</a>
-          <a href="#experience">Pengalaman</a>
-          <a href="#work">Karya</a>
-          <a href="#contact">Kontak</a>
-        </nav>
-        <a className="header-cta" href="./CV-Jafar-Shodiq-Hibatullah.docx">
-          Unduh CV <span aria-hidden="true">↘</span>
-        </a>
-      </header>
+      <a className="skip-link" href="#about">
+        Langsung ke isi
+      </a>
+      <SiteHeader />
 
       <section className="hero" id="top">
         <div className="hero-copy" data-reveal>
@@ -125,7 +84,7 @@ export default function Home() {
           <h1>
             Ja&apos;far Shodiq
             <br />
-            <span>Hibatullah.</span>
+            <span>Hibatullah</span>
           </h1>
           <p className="hero-lead">
             Peneliti muda dan technology builder yang mengubah gagasan menjadi
@@ -170,20 +129,17 @@ export default function Home() {
 
       <section className="proof-strip" aria-label="Sorotan pencapaian">
         <div data-reveal>
-          <strong>20+</strong>
+          <strong>{`${achievements.length}++`}</strong>
           <span>Penghargaan & capaian</span>
         </div>
         <div data-reveal>
-          <strong>4</strong>
-          <span>Karya ber-HKI</span>
+          <strong>{intellectualProperty.length}</strong>
+          <span>Karya dengan HKI</span>
+          <small>5 hak cipta · 1 paten</small>
         </div>
         <div data-reveal>
           <strong>3</strong>
           <span>Aplikasi di Play Store</span>
-        </div>
-        <div data-reveal>
-          <strong>2026</strong>
-          <span>SMART Scholarship Awardee</span>
         </div>
       </section>
 
@@ -231,14 +187,13 @@ export default function Home() {
               <h3>Mahasiswa Teknologi Informasi</h3>
               <ul>
                 <li>Wakil Ketua Divisi Penelitian UKM Gama Cendekia 2026.</li>
-                <li>Staf IT di EMYX dan panitia acara akademik kampus.</li>
+                <li>Panitia kegiatan akademik kampus.</li>
                 <li>
-                  Mentor MYRES hingga peserta lolos top 6 nasional dari 9.000
-                  partisipan.
+                  Mendampingi peserta MYRES hingga meraih Juara 1 nasional pada
+                  2026.
                 </li>
                 <li>
-                  Pemuda Pelopor Jawa Tengah bidang inovasi teknologi
-                  2025–2026.
+                  Pemuda Pelopor Jawa Tengah bidang inovasi teknologi 2025–2026.
                 </li>
               </ul>
             </div>
@@ -266,25 +221,84 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section awards">
+      <section
+        className="section awards"
+        id="awards"
+        aria-labelledby="awards-title"
+      >
         <div className="section-heading awards-heading" data-reveal>
           <div className="section-kicker">
             <span>04</span>
-            <p>Penghargaan pilihan</p>
+            <p>Penghargaan & capaian</p>
           </div>
-          <h2>Milestone yang membentuk perjalanan.</h2>
+          <h2 id="awards-title">
+            Langkah kecil.
+            <br />
+            Pencapaian berarti.
+          </h2>
         </div>
-        <div className="awards-list">
-          {featuredAwards.map((award, index) => (
-            <article className="award-row" key={award.title} data-reveal>
-              <span className="award-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="award-year">{award.year}</span>
-              <h3>{award.title}</h3>
-              <p>{award.detail}</p>
-            </article>
+        <div className="awards-intro" data-reveal>
+          <p>
+            Perjalanan dari riset pelajar hingga inovasi di bangku kuliah. Semua
+            penghargaan, seleksi, dan pendanaan disusun berdasarkan tahun.
+          </p>
+          <span className="awards-total">
+            {`${achievements.length}++`} capaian · 2022–2026
+          </span>
+        </div>
+        <nav className="award-year-nav" aria-label="Pilih tahun prestasi">
+          {achievementYears.map((year) => (
+            <a key={year} href={`#awards-${year}`}>
+              {year}
+              <span aria-hidden="true">↗</span>
+            </a>
           ))}
+        </nav>
+        <div className="award-archive">
+          {achievementYears.map((year) => {
+            const entries = achievements.filter((award) => award.year === year);
+            return (
+              <section
+                className="award-year-group"
+                id={`awards-${year}`}
+                key={year}
+                aria-labelledby={`awards-heading-${year}`}
+              >
+                <div className="award-year-heading">
+                  <h3 id={`awards-heading-${year}`}>
+                    {year}
+                    <span aria-hidden="true">.</span>
+                  </h3>
+                  <p>{entries.length} penghargaan & capaian</p>
+                </div>
+                <div className="award-cards">
+                  {entries.map((award) => (
+                    <article
+                      className="award-card"
+                      key={`${award.title}-${award.organizer}`}
+                      data-reveal
+                    >
+                      <div className="award-card-topline">
+                        <span
+                          className={`award-result award-result-${award.kind}`}
+                        >
+                          {award.result}
+                        </span>
+                        {award.period && (
+                          <span className="award-period">{award.period}</span>
+                        )}
+                      </div>
+                      <h4>{award.title}</h4>
+                      <p className="award-organizer">{award.organizer}</p>
+                      {award.detail && (
+                        <p className="award-detail">{award.detail}</p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </section>
 
@@ -315,10 +329,44 @@ export default function Home() {
         </div>
       </section>
 
+      <section
+        className="section intellectual-property"
+        id="intellectual-property"
+        aria-labelledby="ip-title"
+      >
+        <div className="section-heading" data-reveal>
+          <div className="section-kicker">
+            <span>06</span>
+            <p>Kekayaan intelektual</p>
+          </div>
+          <h2 id="ip-title">
+            Karya yang tumbuh
+            <br />
+            menjadi aset intelektual.
+          </h2>
+        </div>
+        <div className="ip-grid">
+          {intellectualProperty.map((work) => (
+            <article className="ip-card" key={work.title} data-reveal>
+              <div className="ip-card-topline">
+                <span
+                  className={`ip-badge${work.type === "Paten" ? " ip-badge-patent" : ""}`}
+                >
+                  {work.type}
+                </span>
+                <span>{work.format}</span>
+              </div>
+              <h3>{work.title}</h3>
+              <p>{work.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section capabilities">
         <div className="capabilities-main" data-reveal>
           <div className="section-kicker">
-            <span>06</span>
+            <span>07</span>
             <p>Kapabilitas</p>
           </div>
           <h2>Teknis, strategis, dan komunikatif.</h2>
